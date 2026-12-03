@@ -29,5 +29,8 @@ Thumbs.db
 desktop.ini
 
 # --- Segredos -------------------------------------------------------------
-# Se algum dia usares chaves de API, poe-nas num .env — nunca no codigo.
+# Chaves de API e outras credenciais ficam num .env, fora do codigo.
 .env
+
+# --- Notas pessoais (nao publicar) ----------------------------------------
+REVISAO.md
