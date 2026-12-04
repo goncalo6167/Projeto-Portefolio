@@ -1,3 +1,18 @@
-pandas
-requests
-numpy
+# Python 3.11. Versões com que o projeto foi corrido.
+
+# Recolha
+requests==2.34.2
+
+# Dados e modelo
+pandas==3.0.2
+numpy==2.4.4
+scikit-learn==1.8.0
+scipy==1.17.1
+joblib==1.5.3
+
+# Gráficos
+matplotlib==3.10.9
+seaborn==0.13.2
+
+# Notebooks
+jupyter

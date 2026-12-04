@@ -204,17 +204,27 @@ A cada volta a contaminação ficou mais rara e mais subtil, mas ainda não
 desapareceu: os primeiros candidatos da lista atual incluem áreas mal
 declaradas e um anúncio de fora do âmbito. A limpeza continua em curso.
 
-### O modelo é enviesado nas pontas
+### O "viés nas pontas" vinha da forma de agrupar
 
-No quartil mais barato, o modelo sobrestima o preço em cerca de 18% (em
-mediana); nos mais caros, subestima ligeiramente. É regressão à média, um
-comportamento normal, mas com uma consequência prática: sem correção, a lista
-dos maiores desvios seria simplesmente a lista dos imóveis mais baratos.
+Agrupando os anúncios do teste por quartis do preço real, o modelo parecia
+sobrestimar os mais baratos em cerca de 18% (em mediana) e subestimar os mais
+caros. A primeira interpretação foi regressão à média do modelo, e o notebook
+corrige esse viés faixa a faixa.
 
-**Solução:** medir o desvio face ao viés típico de cada faixa de preço, e
-comparar cada imóvel dentro do seu segmento. Casas para recuperar comparam-se
-com casas para recuperar, não com o mercado geral, porque valem 61% menos por
-m².
+Mais tarde percebi que este agrupamento cria o padrão sozinho: um anúncio cai
+no quartil mais barato, em parte, porque pede pouco para o que é, ou seja,
+porque já tem um desvio positivo. Duas verificações:
+
+- numa simulação com um modelo perfeito (o preço pedido é o valor previsto com
+  ruído de mercado), o mesmo agrupamento mostra +25% no quartil mais barato e
+  −19% no mais caro;
+- agrupando pelo preço **previsto**, o desvio no quartil mais barato desce de
+  18% para cerca de 5% e o padrão nas pontas desaparece.
+
+**Conclusão:** a calibração verifica-se agrupando pelo previsto, e a correção
+por faixa de preço real não deve ser usada. O que se mantém é comparar cada
+imóvel dentro do seu segmento: casas para recuperar comparam-se com casas para
+recuperar, porque valem 61% menos por m².
 
 ---
 
@@ -246,3 +256,5 @@ m².
   distintos para 1 357 anúncios com coordenadas, porque o site agrupa
   coordenadas próximas.
 - A lista de candidatos cobre apenas os 332 anúncios do conjunto de teste.
+- A lista de candidatos do notebook ainda aplica a correção por faixa de preço
+  real descrita acima.
